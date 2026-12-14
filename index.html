@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172b3b">
+    <title>Hyelakumi Z. Musa — AI Research Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Hyelakumi Z. Musa home">
+        <span class="brand-mark">HZM</span>
+        <span class="brand-copy">
+          <strong>Hyelakumi Z. Musa</strong>
+          <span>AI RESEARCH PORTAL</span>
+        </span>
+      </a>
+      <p class="header-note">A dedicated interface for posing research questions to an AI agent and reviewing structured findings.</p>
+    </header>
+
+    <main>
+      <section class="access-screen" id="access-screen" aria-labelledby="access-title">
+        <div class="access-intro">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> RESEARCH ACCESS</span>
+          <h1 id="access-title">Curiosity deserves<br>room to go further.</h1>
+          <p>Choose a plan to enter the research portal, or use your invitation code for complimentary access.</p>
+        </div>
+        <div class="access-card">
+          <div class="plans-heading">
+            <div>
+              <span class="eyebrow">MEMBERSHIP</span>
+              <h2>Choose your access</h2>
+            </div>
+            <span class="secure-label"><span aria-hidden="true">⌑</span> Secure checkout</span>
+          </div>
+          <div class="plan-grid">
+            <button class="plan-option" type="button" data-plan="monthly" aria-pressed="false">
+              <span class="plan-name">Monthly</span>
+              <span class="plan-price">$1<span> / month</span></span>
+              <span class="plan-caption">Billed monthly</span>
+            </button>
+            <button class="plan-option selected" type="button" data-plan="yearly" aria-pressed="true">
+              <span class="plan-badge">BEST VALUE</span>
+              <span class="plan-name">Yearly</span>
+              <span class="plan-price">$10<span> / year</span></span>
+              <span class="plan-caption">Save over 15%</span>
+            </button>
+          </div>
+          <button class="button button-primary checkout-button" id="checkout-button" type="button">
+            Continue with yearly plan <span aria-hidden="true">↗</span>
+          </button>
+          <p class="demo-note" id="checkout-note" role="status">Checkout is a preview only. Card payments are not connected.</p>
+
+          <div class="access-divider"><span>OR</span></div>
+          <form id="invite-form" class="invite-form">
+            <label for="invite-code">I was invited</label>
+            <p>Enter your invitation code for complimentary access.</p>
+            <div class="invite-input-row">
+              <input id="invite-code" name="invite-code" type="text" autocomplete="off" placeholder="Enter invitation code" aria-describedby="invite-status">
+              <button class="button button-secondary" type="submit">Unlock portal</button>
+            </div>
+            <p id="invite-status" class="form-message" role="status" aria-live="polite"></p>
+            <p class="invite-expiry" id="invite-expiry"></p>
+          </form>
+          <p class="prototype-label"><span aria-hidden="true">✳</span> Prototype · No charges or AI requests are made</p>
+        </div>
+      </section>
+
+      <section class="portal is-hidden" id="portal">
+        <div class="portal-heading">
+          <div class="portal-intro">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> RESEARCH CONSOLE</span>
+            <h1>Ask a question.<br><em>Receive a brief.</em></h1>
+            <p>The AI agent will assemble a direct answer, supporting context, and open questions for further investigation.</p>
+          </div>
+          <button class="text-button" id="lock-portal" type="button">← Access options</button>
+        </div>
+
+        <section class="panel query-panel" aria-labelledby="query-label">
+          <div class="panel-topline">
+            <label class="eyebrow" id="query-label" for="research-query">RESEARCH QUERY</label>
+            <span class="character-count"><span id="character-count">0</span> / 40,000</span>
+          </div>
+          <textarea id="research-query" maxlength="40000" placeholder="What would you like to understand? For example: How does spaced repetition improve long-term retention?"></textarea>
+          <div class="suggestions" aria-label="Suggested research questions">
+            <button type="button" class="suggestion" data-prompt="Summarize the leading hypotheses for the Fermi paradox and the evidence for each.">Summarize the leading hypotheses for the Fermi...</button>
+            <button type="button" class="suggestion" data-prompt="How is retrieval-augmented generation changing the reliability of AI answers?">How is retrieval-augmented generation changing...</button>
+          </div>
+          <div class="input-tools">
+            <div class="media-actions">
+              <input id="image-input" type="file" accept="image/*" hidden>
+              <button class="tool-button" id="attach-image" type="button" aria-label="Attach an image">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="2"></rect><circle cx="7" cy="8" r="1.5"></circle><path d="m3.5 14 4-4 3 3 2-2 4 4"></path></svg>
+                <span>Add image</span>
+              </button>
+              <button class="tool-button" id="voice-input" type="button" aria-label="Ask by voice">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3"></rect><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5m-3 0h6"></path></svg>
+                <span>Ask by voice</span>
+              </button>
+            </div>
+            <button class="button button-primary launch-button" id="launch-agent" type="button">
+              <span>Launch AI Agent</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 1.5 5.5L17 9l-5.5 1.5L10 16l-1.5-5.5L3 9l5.5-1.5L10 2Z"></path><path d="m16 13 .7 2.3L19 16l-2.3.7L16 19l-.7-2.3L13 16l2.3-.7L16 13Z"></path></svg>
+            </button>
+          </div>
+          <div class="attachment-preview is-hidden" id="attachment-preview">
+            <img id="attachment-image" alt="Selected image attachment">
+            <span id="attachment-name"></span>
+            <button type="button" id="remove-attachment" aria-label="Remove image">×</button>
+          </div>
+          <p class="prototype-note">This frontend preview does not send files, audio, or questions to an AI service.</p>
+        </section>
+
+        <section class="panel findings-panel" aria-labelledby="findings-title">
+          <div class="panel-topline">
+            <h2 class="eyebrow" id="findings-title">FINDINGS</h2>
+            <button class="tool-button speaker-button is-hidden" id="read-findings" type="button" aria-label="Read findings aloud">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8H3Z"></path><path d="M13 7a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"></path></svg>
+              <span>Listen</span>
+            </button>
+          </div>
+          <div class="findings-content" id="findings-content" aria-live="polite">
+            <div class="empty-state" id="empty-state">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13c-5-4-11-4-17-2v23c6-2 12-2 17 2 5-4 11-4 17-2V11c-6-2-12-2-17 2Z"></path><path d="M24 13v23"></path></svg>
+              <h3>Your research brief will appear here</h3>
+              <p>Once the agent completes its analysis, your answer and supporting context will be organized here.</p>
+            </div>
+          </div>
+        </section>
+        <section class="image-studio panel" aria-labelledby="image-studio-title">
+          <div>
+            <span class="eyebrow">IMAGE STUDIO</span>
+            <h2 id="image-studio-title">Turn an idea into a visual.</h2>
+            <p>Describe an image or attach a picture as a starting point.</p>
+          </div>
+          <div class="image-prompt-row">
+            <input id="image-prompt" type="text" placeholder="A quiet library beneath a starry sky..." aria-label="Image description">
+            <button class="button button-secondary" id="generate-image" type="button">Create image <span aria-hidden="true">↗</span></button>
+          </div>
+          <div id="generated-image" class="generated-image is-hidden" role="status"></div>
+          <p class="prototype-note">Image generation is a visual placeholder; connect an image service for real results.</p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Hyelakumi Z. Musa · AI Research Portal</span>
+      <span>Please verify AI-generated findings against primary sources.</span>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
